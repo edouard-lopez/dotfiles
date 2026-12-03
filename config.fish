@@ -28,6 +28,8 @@ fish_add_path --append /usr/local/sbin
 fish_add_path --append /usr/sbim
 fish_add_path --append $GOPATH/bin
 fish_add_path --append $GOBIN/
+fish_add_path --append $HOME/.cargo/bin
+
 
 # GPG Agent and GPG signing
 set --global --export GPG_TTY (tty)
@@ -91,4 +93,3 @@ set --universal --export --append SMART_LOCK_DEVICES_MACS "D1:F5:11:70:E0:FB" # 
 set --universal --export --append SMART_LOCK_DEVICES_MACS "60:AB:D2:3C:E6:18" # Éd - Bose QC35 II
 set --universal --export --append SMART_LOCK_DEVICES_MACS "20:74:CF:AB:A9:05" # OpenRun by Shokz
 set --universal --export --append SMART_LOCK_DEVICES_MACS "D3:A3:DB:AB:32:64" # Mouse MX Vertical (right)
-
