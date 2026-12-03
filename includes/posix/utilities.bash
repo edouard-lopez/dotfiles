@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
 
 function configure() {
-    function up() { cd .. || exit; }
+    function up() {
+        local repeat="${1:-1}" i
+        [[ "$repeat" =~ ^[0-9]+$ ]] || return 2
+        repeat=$((10#$repeat))
+
+        for ((i = 0; i < repeat; i++)); do
+            cd .. || return
+        done
+    }
     function back() { cd - || exit; }
 
 
