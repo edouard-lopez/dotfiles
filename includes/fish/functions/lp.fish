@@ -16,9 +16,9 @@ function lp \
     __verify_fingerprint || return 1
 
     # clipboard will have them in reverse order
-    lp-fx && echo "3: "(set_color cyan)"Firefox"(set_color --reset)
-    lp-bw && echo "2: "(set_color cyan)"Bitwarden"(set_color --reset)
-    lp-ente && echo "1: "(set_color cyan)"Ente"(set_color --reset)
+    lp-fx
+    lp-bw
+    lp-ente
 end
 
 function __check_required \
@@ -57,14 +57,24 @@ function __verify_fingerprint \
     return 1
 end
 
-function lp-fx
-    LESSPASS_MASTER_PASSWORD="$password" lesspass about:logins $LESSPASS_ACCOUNT --length $LESSPASS_LENGTH --copy
+function __lp \
+    --description "Generate and copy a password with a suffix" \
+    --argument-names \
+        suffix \
+        site
+
+    set --local result (LESSPASS_MASTER_PASSWORD="$password" lesspass $argv[2] $LESSPASS_ACCOUNT --length $LESSPASS_LENGTH)
+    echo $result$suffix| fish_clipboard_copy &> /dev/null
 end
 
-function lp-bw
-    LESSPASS_MASTER_PASSWORD="$password" lesspass vault.bitwarden.com $LESSPASS_ACCOUNT --length $LESSPASS_LENGTH --copy
+function lp-fx --description "Generate and copy a Firefox password"
+    __lp "🦊" "about:logins"
 end
 
-function lp-ente
-    LESSPASS_MASTER_PASSWORD="$password" lesspass auth.ente.com $LESSPASS_ACCOUNT --length $LESSPASS_LENGTH --copy
+function lp-bw --description "Generate and copy a Bitwarden password"
+    __lp "🛡️" "vault.bitwarden.com"
+end
+
+function lp-ente --description "Generate and copy an Ente password"
+    __lp "🔐" "auth.ente.com"
 end
