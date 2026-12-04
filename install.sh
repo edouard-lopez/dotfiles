@@ -85,6 +85,7 @@ function install() {
         [[ "$filename" == "tinted-theming" ]] && install_tinted && continue
         [[ "$filename" == "systemd" ]] && install_systemd && continue
         [[ "$filename" == "includes" ]] && continue
+        [[ "$filename" == ".config" ]] && true
         [[ "$filename" == "ssh.config" ]] && ln -nfs "$sourcefile" $HOME/.ssh/config && continue
 
         targetfile="$HOME/$filename"
