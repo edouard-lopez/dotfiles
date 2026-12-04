@@ -14,8 +14,6 @@ set --global --export --append CDPATH \
     $HOME/projets/*/* 
 
 # Udpate PATH
-fish_add_path --append ./node_modules/.bin
-fish_add_path --append ./.venv/bin
 fish_add_path --append $HOME/.yarn/bin
 fish_add_path --append $HOME/.local/bin
 fish_add_path --append $HOME/.config/yarn/global/node_modules/.bin
@@ -93,3 +91,4 @@ set --universal --export --append SMART_LOCK_DEVICES_MACS "D1:F5:11:70:E0:FB" # 
 set --universal --export --append SMART_LOCK_DEVICES_MACS "60:AB:D2:3C:E6:18" # Éd - Bose QC35 II
 set --universal --export --append SMART_LOCK_DEVICES_MACS "20:74:CF:AB:A9:05" # OpenRun by Shokz
 set --universal --export --append SMART_LOCK_DEVICES_MACS "D3:A3:DB:AB:32:64" # Mouse MX Vertical (right)
+
