@@ -16,7 +16,7 @@ supported-systems = ["base16"]
 themes-dir = "scripts"
 
 [[items]]
-path = "https://github.com/tinted-theming/base16-vim"
+path = "https://github.com/tinted-theming/tinted-vim"
 name = "base16-vim"
 themes-dir = "colors"
 
@@ -34,10 +34,17 @@ themes-dir = "configs"
 supported-systems = ["base16", "base24"]
 
 [[items]]
+name = "tinted-claude-code"
+path = "https://github.com/tinted-theming/tinted-claude-code"
+themes-dir = "themes"
+theme-file-extension = ".json"
+supported-systems = ["base16", "base24"]
+hook = "mkdir -p \"$HOME/.claude/themes\" && cp -f \"$TINTY_THEME_FILE_PATH\" \"$HOME/.claude/themes/tinty.json\""
+
+
+[[items]]
 path = "https://github.com/tinted-theming/tinted-terminal"
 name = "tinted-terminal"
 themes-dir = "themes/konsole"
 hook = "cp -f \"$TINTY_THEME_FILE_PATH\" ~/.local/share/konsole/$TINTY_SCHEME_ID.colorscheme && \"$TINTY_REPO_PATH/scripts/konsoleprofile.sh\" ColorScheme=$TINTY_SCHEME_ID"
 supported-systems = ["base16", "base24"]
-
-
