@@ -1,0 +1,15 @@
+[general]
+import = ["~/.config/alacritty/colors.toml"]
+live_config_reload = true
+
+[terminal]
+shell = { program = "/usr/bin/fish", args = ["-l"] }
+
+[window]
+decorations = "None" # "Full" | "None" | "Transparent" | "Buttonless"
+startup_mode = "Maximized" # "Windowed" | "Maximized" | "Fullscreen" | "SimpleFullscreen"
+
+[font]
+normal = { family = "NotoMono Nerd Font"}
+size = 8
+
