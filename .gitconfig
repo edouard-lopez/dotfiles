@@ -1,7 +1,9 @@
 [user]
 	name = Édouard Lopez
 	email = contact@edouard-lopez.com
-	signingkey = /home/ed8/.ssh/id_ed25519.pub
+
+[include]
+    path = ~/.gitconfig.local
 
 [credential]
 	helper = cache --timeout=3600
@@ -80,7 +82,7 @@
 	autoStash = true
 [gpg]
 #	program = gpg
-	format = ssh
+	format = openpgp
 # BEGIN Added by ansbible `delta` task
 [core]
 	pager = delta
