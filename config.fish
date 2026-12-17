@@ -1,3 +1,5 @@
+# fish
+set --universal fish_greeting 
 # XDG stuff
 set --global --export XDG_DATA_HOME $HOME/.local/share
 set --universal --export XDG_CONFIG_HOME $HOME/.config
