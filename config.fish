@@ -74,7 +74,6 @@ set --universal pure_show_exit_status true
 set --universal pure_convert_exit_status_to_signal true
 set --universal fish_transient_prompt 1
 
-source $HOME/.asdf/asdf.fish
 
 if [ -n "$TMUX" ]
     set -x SSH_AUTH_SOCK (tmux show-environment | grep '^SSH_AUTH_SOCK' | cut -d '=' -f2-)
