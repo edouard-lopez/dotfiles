@@ -31,3 +31,7 @@ export VOLTA_HOME="$HOME/.volta"
 export PATH="$VOLTA_HOME/bin:$PATH"
 
 PATH=~/.console-ninja/.bin:$PATH
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init bash)"

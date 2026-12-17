@@ -75,3 +75,7 @@ export PATH="$VOLTA_HOME/bin:$PATH"
 . "$HOME/.local/bin/env"
 
 . "$HOME/.local/share/../bin/env"
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init zsh)"
