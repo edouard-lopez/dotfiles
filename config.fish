@@ -6,7 +6,8 @@ set --universal --export XDG_CONFIG_HOME $HOME/.config
 set --global --export BROWSER firefox # Default web browser
 set --global --export PROJECTS $HOME/projets # prevent data stealing of projects/
 set KEYCHAIN_KEYS \
-    ~/.ssh/id_ed25519
+    ~/.ssh/id_ed25519 \
+    ~/.ssh/id_ecdsa
 
 # Udate CD pathes
 set --global --export --append CDPATH \
