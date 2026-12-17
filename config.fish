@@ -96,5 +96,8 @@ set --universal --export --append SMART_LOCK_DEVICES_MACS "D3:A3:DB:AB:32:64" # 
 
 
 if status is-interactive
-    atuin init fish | source
+    if type -q atuin
+        . "$HOME/.atuin/bin/env"
+        atuin init fish | source
+    end
 end

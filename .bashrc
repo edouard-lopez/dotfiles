@@ -32,6 +32,9 @@ export PATH="$VOLTA_HOME/bin:$PATH"
 
 PATH=~/.console-ninja/.bin:$PATH
 
-. "$HOME/.atuin/bin/env"
+# condition to the presence of `atuin` command
+if command -v atuin >/dev/null 2>&1; then
+    . "$HOME/.atuin/bin/env"
 
-eval "$(atuin init bash)"
+    eval "$(atuin init bash)"
+fi

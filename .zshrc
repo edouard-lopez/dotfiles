@@ -76,6 +76,8 @@ export PATH="$VOLTA_HOME/bin:$PATH"
 
 . "$HOME/.local/share/../bin/env"
 
-. "$HOME/.atuin/bin/env"
-
-eval "$(atuin init zsh)"
+# condition to the presence of `atuin` command
+if command -v atuin >/dev/null 2>&1; then
+    . "$HOME/.atuin/bin/env"
+    eval "$(atuin init zsh)"
+fi      
