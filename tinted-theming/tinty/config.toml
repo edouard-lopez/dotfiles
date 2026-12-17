@@ -17,7 +17,7 @@ themes-dir = "scripts"
 
 [[items]]
 path = "https://github.com/tinted-theming/tinted-vim"
-name = "base16-vim"
+name = "tinted-vim"
 themes-dir = "colors"
 
 [[items]]

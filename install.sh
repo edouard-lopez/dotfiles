@@ -61,6 +61,7 @@ function install_tinted() {
     echo "Installing tinted-theming"
     rm --force --recursive "$HOME/.config/tinted-theming"
     ln -nfs "$HOME/dotfiles/tinted-theming" "$HOME/.config/tinted-theming"
+    ln -nfs $HOME/.local/share/tinted-theming/tinty/repos/tinted-vim/colors $HOME/.vim/
 }
 
 function install_systemd() {

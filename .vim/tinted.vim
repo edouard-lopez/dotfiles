@@ -1,18 +1,7 @@
-let theme_script_path = expand("~/.local/share/tinted-theming/tinty/base16-vim-colors-file.vim")
+"24-bit Terminal or GUI Vim
+"set termguicolors  " Only needed for terminal vim
 
-function! FileExists(file_path)
-  return filereadable(a:file_path) == 1
-endfunction
+"256 Color Terminal
+"let tinted_colorspace=256
 
-function! HandleFocusGained()
-  if FileExists(g:theme_script_path)
-    execute 'source ' . g:theme_script_path
-  endif
-endfunction
-
-if FileExists(theme_script_path)
-  set termguicolors
-  let g:tinted_colorspace = 256
-  execute 'source ' . theme_script_path
-  autocmd FocusGained * call HandleFocusGained()
-endif
+colorscheme base16-ayu-light
