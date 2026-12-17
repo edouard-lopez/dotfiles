@@ -26,7 +26,12 @@ fish_add_path --append /usr/bin
 fish_add_path --append /usr/local/bin
 fish_add_path --append /usr/local/sbin
 fish_add_path --append /usr/sbim
-fish_add_path --append $GOPATH/bin
+
+# GO
+fish_add_path --append $HOME/.local/bin/go/bin
+set --universal --export GOPATH (go env GOPATH)
+set --universal --export GOBIN (go env GOBIN)
+set --universal --export GOROOT (go env GOROOT)
 fish_add_path --append $GOBIN/
 fish_add_path --append $HOME/.cargo/bin
 
