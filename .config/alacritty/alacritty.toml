@@ -3,7 +3,8 @@ import = ["~/.config/alacritty/colors.toml"]
 live_config_reload = true
 
 [terminal]
-shell = { program = "/usr/bin/fish", args = ["-l"] }
+# start a tmux session
+shell = { program = "tmux" }
 
 [window]
 decorations = "None" # "Full" | "None" | "Transparent" | "Buttonless"

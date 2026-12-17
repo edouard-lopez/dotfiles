@@ -41,7 +41,14 @@ window_is_minimized() {
 activate_window() {
   case "$backend" in
     kde) kdotool windowactivate "$1" ;;
-    x11) xdotool windowmap "$1" 2>/dev/null; xdotool windowactivate "$1" ;;
+    x11)
+      # a sticky window keeps a "home" desktop and activating it switches back there:
+      # re-home it on the current desktop first (this clears sticky, restored below)
+      xdotool set_desktop_for_window "$1" "$(xdotool get_desktop)"
+      xdotool windowmap "$1" 2>/dev/null
+      xdotool windowactivate "$1"
+      apply_x11_state "$1" 
+      ;;
   esac
 }
 
@@ -52,9 +59,33 @@ minimize_window() {
   esac
 }
 
+# X11 has no window rules: set the EWMH state on the window instead
+apply_x11_state() {
+  command -v wmctrl >/dev/null || return 0
+  local id
+  id=$(printf '0x%08x' "$1")
+  # wmctrl -b handles at most two properties per call
+  wmctrl -i -r "$id" -b add,fullscreen,sticky
+  wmctrl -i -r "$id" -b add,skip_pager,skip_taskbar
+}
+
 launch_alacritty() {
   # setsid --fork detaches cleanly so the script can exit immediately
-  setsid -f alacritty --class "$window_class" >/dev/null 2>&1
+  setsid -f alacritty --class "$window_class" \
+    --option 'window.decorations="None"' \
+    --option 'window.startup_mode="Fullscreen"' \
+    >/dev/null 2>&1
+
+  if [[ "$backend" == x11 ]]; then
+    local window_id
+    for _ in {1..20}; do
+      window_id=$(find_window)
+      [[ -n "$window_id" ]] && break
+      sleep 0.1
+    done
+    [[ -n "$window_id" ]] && apply_x11_state "$window_id"
+  fi
+  return 0
 }
 
 toggle() {
