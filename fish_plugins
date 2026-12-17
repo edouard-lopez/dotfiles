@@ -1,13 +1,7 @@
 jorgebucaran/fishtape
-barnybug/docker-fish-completion
-decors/fish-colored-man
-jethrokuan/z
-jorgebucaran/fish-getopts
-andreiborisov/sponge
-edouard-lopez/ayu-theme.fish
 jorgebucaran/autopair.fish
-pure-fish/tapu
 jorgebucaran/fisher
 pure-fish/pure
 edouard-lopez/smart-lock.fish
-danhper/fish-ssh-agent
+meaningful-ooo/sponge
+acomagu/fish-async-prompt
