@@ -8,7 +8,7 @@ set --universal --export BASE16_TMUX_OPTION_ACTIVE 1
 set --universal --export BASE16_TMUX_OPTION_STATUS 0
 
 if status is-interactive
-    if not set -q TMUX
+    if not set -q TMUX; and not string match -qr '^(tmux|screen)' -- $TERM
         if set -q VSCODE_WORKSPACE
             # skip as not yet supported in VSCode https://github.com/microsoft/vscode/pull/233526
             # exec tmux new-session -A -t "$VSCODE_WORKSPACE" 
